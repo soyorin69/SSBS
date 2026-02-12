@@ -1,0 +1,268 @@
+/* 猜拳游戏 · 蓝艾露猫主题（怪物猎人·蓝跳跳色） */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive, 'Courier New', monospace;
+    background: #e0f2fe;      /* 极浅冰蓝 */
+    background-image: repeating-linear-gradient(45deg, 
+        rgba(147, 197, 253, 0.15) 0px, 
+        rgba(147, 197, 253, 0.15) 5px,
+        transparent 5px, 
+        transparent 15px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 24px;
+    color: #1e3a8a;          /* 深蓝 */
+    text-shadow: 4px 4px 0 #bfdbfe, 6px 6px 0 rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+    text-align: center;
+    word-break: break-word;
+}
+
+/* 主游戏容器 */
+#game {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    background: #f0f9ff;      /* 很淡的蓝白 */
+    border: 8px solid #60a5fa; /* 中蓝色边框 */
+    border-radius: 60px 60px 30px 30px;
+    box-shadow: 0 10px 0 #2563eb, 0 12px 20px rgba(0,0,0,0.2);
+    padding: 30px 25px;
+    margin: 0 auto;
+}
+
+/* 猫耳朵装饰（蓝色肉球） */
+#game::before,
+#game::after {
+    content: "🐾";
+    position: absolute;
+    top: -25px;
+    font-size: 40px;
+    color: #3b82f6;          /* 鲜蓝 */
+    text-shadow: 2px 4px 0 #1e40af;
+}
+
+#game::before {
+    left: 20px;
+    transform: rotate(-20deg);
+}
+
+#game::after {
+    right: 20px;
+    transform: rotate(20deg) scaleX(-1);
+}
+
+/* 三个猜拳按钮 */
+#rock, #paper, #scissors {
+    width: 100%;
+    max-width: 400px;
+    margin: 12px auto;
+    padding: 18px 0;
+    background: #38bdf8;      /* 亮蓝色，艾露猫主色 */
+    border: none;
+    border-bottom: 8px solid #1e3a8a;
+    border-radius: 60px;
+    font-family: 'Press Start 2P', cursive, sans-serif;
+    font-size: 20px;
+    color: white;
+    text-shadow: 3px 3px 0 #0f172a;
+    box-shadow: 0 8px 0 #1e40af, 0 10px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.06s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    letter-spacing: 4px;
+}
+
+/* 按钮前的猫爪（白色肉球） */
+#rock::before,
+#paper::before,
+#scissors::before {
+    content: "🐾";
+    font-size: 28px;
+    filter: drop-shadow(2px 4px 0 #1e3a8a);
+    color: #fef9c3;          /* 淡黄色爪印，更显眼 */
+}
+
+/* 按钮悬停（电脑） */
+#rock:hover,
+#paper:hover,
+#scissors:hover {
+    background: #2c9cd4;
+    border-bottom-width: 6px;
+    transform: translateY(2px);
+    box-shadow: 0 6px 0 #1e40af, 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* 按钮按下 */
+#rock:active,
+#paper:active,
+#scissors:active {
+    border-bottom-width: 3px;
+    transform: translateY(5px);
+    box-shadow: 0 4px 0 #1e40af, 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* 对战信息区域 */
+.pandinqu {
+    background: #e6f2ff;      /* 浅蓝白 */
+    border: 5px dashed #3b82f6;
+    border-radius: 40px;
+    padding: 25px 20px;
+    margin: 30px 0 20px;
+    font-size: 16px;
+    line-height: 2;
+    color: #1e293b;
+    box-shadow: inset 0 0 0 2px #a5d8ff, inset 0 0 15px rgba(59, 130, 246, 0.2);
+    text-shadow: 1px 1px white;
+    word-break: break-word;
+}
+
+.pandinqu span {
+    background: #b1daff;
+    padding: 6px 14px;
+    border-radius: 30px;
+    border: 3px solid #2563eb;
+    margin-left: 8px;
+    display: inline-block;
+    color: #0f172a;
+    font-weight: bold;
+}
+
+/* 分数区域 */
+.score {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.score p {
+    font-size: 16px;
+    color: #1e293b;
+    background: #c7e0ff;
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: 4px solid #2563eb;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score span {
+    background: #1e88e5;
+    padding: 6px 16px;
+    border-radius: 40px;
+    color: white;
+    text-shadow: 2px 2px 0 #0f172a;
+    border-bottom: 4px solid #0b3d5e;
+    font-size: 18px;
+}
+
+/* 电脑大屏幕优化（宽度>800px） */
+@media screen and (min-width: 801px) {
+    #game {
+        max-width: 700px;
+        padding: 40px 35px;
+    }
+    
+    #rock, #paper, #scissors {
+        max-width: 450px;
+        padding: 20px 0;
+        font-size: 22px;
+    }
+    
+    .pandinqu {
+        font-size: 18px;
+    }
+    
+    .score p {
+        font-size: 18px;
+    }
+}
+
+/* 手机适配（宽度≤600px） */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+    
+    #game {
+        padding: 25px 15px;
+        border-radius: 40px 40px 20px 20px;
+    }
+    
+    #rock, #paper, #scissors {
+        padding: 16px 0;
+        font-size: 18px;
+        max-width: 100%;
+    }
+    
+    #rock::before,
+    #paper::before,
+    #scissors::before {
+        font-size: 24px;
+    }
+    
+    .pandinqu {
+        font-size: 14px;
+        padding: 18px 12px;
+    }
+    
+    .score p {
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+    
+    .score span {
+        font-size: 16px;
+        padding: 4px 12px;
+    }
+}
+
+/* 超小手机（≤400px） */
+@media screen and (max-width: 400px) {
+    h1 {
+        font-size: 16px;
+    }
+    
+    #rock, #paper, #scissors {
+        font-size: 16px;
+        padding: 14px 0;
+    }
+    
+    .pandinqu {
+        font-size: 12px;
+    }
+    
+    .score p {
+        font-size: 12px;
+        flex-direction: column;
+        gap: 5px;
+    }
+}
